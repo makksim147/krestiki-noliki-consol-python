@@ -1,9 +1,8 @@
 from random import randint
+import os
 
 #ФЛАГ ДЛЯ БЕСКОНЕНОГО ЦИКЛА
 OK = 0
-#СЧЕТЧИК ПОДСЧЕТА ИГР
-count = 1
 
 #Переменная смотрит за кем сейчас ход(ЕСЛИ 1 - Х, ЕСЛИ 0 - О)
 step = 1
@@ -15,7 +14,8 @@ count_for_place = 0
 count_win = 0
 
 #ДЛЯ СТАТИСТИКИ В ФАЙЛЕ
-static_for_game = 'static.txt'
+os.makedirs("моя_папка", exist_ok=True)
+static_for_game = 'моя_папка/static.txt'
 count_win_x = 0
 count_win_o = 0
 empthy_win = 0
@@ -120,6 +120,7 @@ def game_step(step, place_game, count_for_place, setting_place, count_win):
                     else:
                         index_2 = int(index)
                     count_for_place += 1
+                count_for_place = 0
                 if place_game[index_1 - 1][index_2 - 1] == 'X' or place_game[index_1 - 1][index_2 - 1] == 'O':
                     print('Извините, но эта ячейка уже занята')
                     count_for_place = 0
@@ -335,11 +336,10 @@ def game(count_for_place, count_win):
     
 
 while (OK == 0):
-    if count == 1:
-        print('Добро пожаловать! Вы находитесь в игре крестики-нолики')
-        choice = input('Хотите запустить новую игру?(Y/N)')
-        if choice == 'Y':
-            game(count_for_place, count_win)
-            print_static_file(count_win_x, count_win_o, empthy_win, win_player, win_comp, static_for_game)
-        else:
-            OK = 1
+    print('Добро пожаловать! Вы находитесь в игре крестики-нолики')
+    choice = input('Хотите запустить новую игру?(Y/N)')
+    if choice == 'Y':
+        game(count_for_place, count_win)
+        print_static_file(count_win_x, count_win_o, empthy_win, win_player, win_comp, static_for_game)
+    else:
+        OK = 1
